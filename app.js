@@ -1,6 +1,5 @@
 const $=s=>document.querySelector(s), B=window.BOOK;
-const files=['15','17','22','23','25','27','29','31','34','36'].map(x=>`photo_2026-12-24_13-37-${x}.webp`);
-function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+const files=['15','17','22','23','25','27','29','31','34','36'].map(x=>`photo_2026-12-24_13-37-${x}.webp`);function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function read(item){const d=$('#reader'),a=d.querySelector('article');a.replaceChildren(node('p','eyebrow','ЛИЧНАЯ КНИГА'),node('h2','',item.title));item.body.forEach(p=>a.append(node('p','',p)));d.showModal();d.scrollTop=0}
 B.chapters.forEach((item,i)=>{const d=node('details','chapter'),s=node('summary');s.append(node('span','num',String(i+1).padStart(2,'0')),node('span','',item.title));const body=node('div','body');item.body.forEach(p=>body.append(node('p','',p)));d.append(s,body);$('#chapters').append(d)});
 B.portraits.forEach((item,i)=>{const b=node('button','tile');b.append(node('small','',`ГЛАВА / ${String(i+1).padStart(2,'0')}`),node('strong','',item.title));b.onclick=()=>read(item);$('#portraits').append(b)});
